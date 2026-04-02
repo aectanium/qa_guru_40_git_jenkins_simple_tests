@@ -3,11 +3,11 @@ plugins {
     id 'io.qameta.allure' version "3.0.2"
 }
 
-repositories {
-    mavenCentral()
-}
+group = 'guru.qa'
+version = '1.0-SNAPSHOT'
+
 allure {
-    report {
+    report { // секция репорта
         version.set("2.19.0")
     }
     adapter {
@@ -19,21 +19,21 @@ allure {
         }
     }
 }
+
+repositories {
+    mavenCentral()
+}
+
 dependencies {
-    testImplementation 'org.junit.platform:junit-platform-launcher:1.10.1'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.1'
-    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.10.1'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.1'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation(
+            'org.junit.jupiter:junit-jupiter',
+            'com.codeborne:selenide:7.15.0',
+            "io.qameta.allure:allure-selenide:2.19.0"
+    )
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
     useJUnitPlatform()
-    testLogging {
-        events "passed", "skipped", "failed"
-    }
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
 }
